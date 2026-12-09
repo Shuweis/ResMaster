@@ -1,0 +1,41 @@
+ResMaster third-party notices
+
+The SDXL pipeline and attention utilities incorporate modified code from
+Hugging Face Diffusers. Copyright 2023 The HuggingFace Team. All rights reserved.
+The bundled image adapter incorporates modified code from Tencent AI Lab's
+IP-Adapter project. These contributions are covered by the Apache License 2.0
+included in LICENSE.
+
+MIT-licensed portions
+
+The SDXL pipeline incorporates code from the high-resolution diffusion project
+by Ruoyi Du et al. (arXiv:2311.16973).
+Copyright (c) 2025 PRIS-CV: Computer Vision Group
+
+The image adapter's resampler incorporates code from OpenFlamingo and
+imagen-pytorch.
+Copyright (c) 2023 Anas Awadalla, Irena Gao, Joshua Gardner, Jack Hessel,
+Yusuf Hanafy, Wanrong Zhu, Kalyani Marathe, Yonatan Bitton, Samir Gadre,
+Jenia Jitsev, Simon Kornblith, Pang Wei Koh, Gabriel Ilharco, Mitchell Wortsman,
+Ludwig Schmidt.
+Copyright (c) 2022 Phil Wang
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

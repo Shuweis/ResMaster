@@ -42,12 +42,36 @@
 Diffusion models excel at producing high-quality images; however, scaling to higher resolutions, such as 4K, often results in over-smoothed content, structural distortions, and repetitive patterns. To this end, we introduce ResMaster, a novel, training-free method that empowers resolution-limited diffusion models to generate high-quality images beyond resolution restrictions. Specifically, ResMaster leverages a low-resolution reference image created by a pre-trained diffusion model to provide structural and fine-grained guidance for crafting high-resolution images on a patch-by-patch basis. To ensure a coherent global structure,ResMaster meticulously aligns the low-frequency components of high-resolution patches with the low-resolution reference at each denoising step. For fine-grained guidance, tailored image prompts based on the low-resolution reference and enriched textual prompts produced by a vision-language model are incorporated. This approach could significantly mitigate local pattern distortions and improve detail refinement. Extensive experiments validate that ResMaster sets a new benchmark for high-resolution image generation and demonstrates promising efficiency.
 ## 💻 Overview
 <div align="center">
-  <img src="assets/pipeline.jpg" width="800" ></img>
+  <img src="assets/resmaster_framework.png" width="800" alt="ResMaster framework with structural and fine-grained guidance">
+  <br>
+  <sub>Figure 3 from the <a href="https://ojs.aaai.org/index.php/AAAI/article/download/32739/34894#page=3">AAAI 2025 publication</a>.</sub>
   <br>
 </div>
 <br>
 
 ResMaster employs Structural and Fine-Grained Guidance to ensure structural integrity and enhance detail generation. Specifically, ResMaster implements low-frequency component swapping using the low-resolution image generated at each sampling step to maintain global structural coherence in higher-resolution outputs. Additionally, to mitigate repetitive patterns and increase detail accuracy, we employ localized fine-grained guidance using condensed image prompts and enriched textual descriptions. The image prompts, derived from the generated low-resolution counterparts, contain critical semantic and structural information. Simultaneously, the detailed textual prompts produced by a pre-trained visionlanguage model (VLM) contribute to image generation on more complex and accurate patterns.
+
+## Installation
+
+Use Python 3.10 and a CUDA GPU. Install the dependencies from the repository root. PyTorch and torchvision need matching CUDA builds.
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+## Inference
+
+```bash
+python inference_resmaster.py \
+  --prompt "A quiet library with tall bookshelves and a reader by the window" \
+  --seed 17 --output-dir results/library
+```
+
+This generates a 4096 × 4096 image. The run saves `reference.png`, `resmaster.png`, and `run.json` under `results/library/seed-17/`. Set `--height 2048 --width 2048` for 2K. For a quick reference-only check, use `--height 512 --width 512 --steps 4`.
+
+Run `python inference_resmaster.py --help` for the full list of settings, including `--ip-scale` for image guidance and `--fft-cutoff` for the initial structural-guidance cutoff.
+
+The first run downloads the weights and model code it needs. Use `--local-files-only` after the files are cached. ShareCaptioner also uses `eva_vit_g.pth` in the Torch Hub checkpoint cache. [SDXL Base 1.0](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0) · [IP-Adapter Plus SDXL ViT-H](https://huggingface.co/h94/IP-Adapter/tree/main/sdxl_models) · [ShareCaptioner](https://huggingface.co/Lin-Chen/ShareCaptioner)
 
 ## 🌰 More Examples
 <div align="center">

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+.DS_Store
+results/
+models/
+*.safetensors
+*.ckpt
+*.bin
+*.pth
