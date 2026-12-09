@@ -44,8 +44,6 @@ Diffusion models excel at producing high-quality images; however, scaling to hig
 <div align="center">
   <img src="assets/resmaster_framework.png" width="800" alt="ResMaster framework with structural and fine-grained guidance">
   <br>
-  <sub>Figure 3 from the <a href="https://ojs.aaai.org/index.php/AAAI/article/download/32739/34894#page=3">AAAI 2025 publication</a>.</sub>
-  <br>
 </div>
 <br>
 
@@ -79,10 +77,6 @@ The first run downloads the weights and model code it needs. Use `--local-files-
   <br>
 </div>
 <br>
-
-## 🔥 Update
-
-- 2024.6.25 - 🛳️ This repo is released.
 
 ## 🎓 Citation
 
